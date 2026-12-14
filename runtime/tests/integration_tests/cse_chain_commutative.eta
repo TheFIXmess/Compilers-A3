@@ -1,0 +1,16 @@
+// EXPECT: 30
+// show that it recognises b + a as a + b
+
+test5(a: int, b: int, k: int): int {
+    c: int = a + b
+    d: int = b + a
+
+    e: int = (a + b) * k
+    f: int = (a + b) * k
+
+    return c + d + e + f
+}
+
+main(): int {
+    return test5(1, 2, 4)
+}

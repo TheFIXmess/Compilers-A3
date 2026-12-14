@@ -1,0 +1,24 @@
+// EXPECT: 14
+// show that if a global function is used then its not saved
+
+a: int = 1
+
+test4(b: int): int {
+    c: int = a + b
+    d: int = b + 1
+
+    ruin_test()
+
+    e: int = a + b
+    f: int = b + 1
+
+    return c + d + e + f
+}
+
+ruin_test() {
+    a = 3
+}
+
+main(): int {
+    return test4(2)
+}
