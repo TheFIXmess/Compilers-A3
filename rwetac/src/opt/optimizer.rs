@@ -8,6 +8,7 @@ use std::collections::HashSet;
 
 use tracing::{debug, info, warn};
 
+use crate::opt::available::AvailableExprAnalysis;
 use crate::opt::copies::AvailableCopiesAnalysis;
 use crate::opt::cfg::{self, Cfg};
 use crate::opt::dominators::{self};
@@ -15,7 +16,7 @@ use crate::opt::liveness::LivenessAnalysis;
 use crate::opt::memory::{AvailableLoadAnalysis, PointerAnalysis};
 use crate::opt::reaching::ReachingAnalysis;
 use crate::opt::solver::Solver;
-use crate::opt::{copies, facts, liveness, memory, reaching, reconstruct_cfg};
+use crate::opt::{copies, cse, facts, liveness, memory, reaching, reconstruct_cfg};
 use crate::setting::{FactsRequest, Pass, Pipeline, PipelineItem};
 use crate::wtac::wtac_ast::{self as W, Program, TopLevel};
 
@@ -175,6 +176,13 @@ fn run_pass(cfg: &mut Cfg, pass: Pass) -> bool {
             solver_copies.solve();
             let res_copies = solver_copies.into_results();
             copies::copy_propagation(cfg, &res_copies)
+        }
+        Pass::Cse => {
+            let avail_expr_ana = AvailableExprAnalysis::new(cfg);
+            let mut solver_cse = Solver::new(cfg, avail_expr_ana);
+            solver_cse.solve();
+            let res_cse = solver_cse.into_results();
+            cse::eliminate_common_subexpressions(cfg, &res_cse)
         }
         Pass::Cf => reaching::constant_folding(cfg),
         Pass::Dce => {
