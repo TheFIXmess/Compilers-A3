@@ -1,0 +1,22 @@
+// EXPECT: 15
+// test to check whether the saved value gets used in the branches of the if and after
+
+test1(a: int, b: int): int {
+    c: int = a + b
+    d: int = 0
+    e: int = 0
+
+    if a == b {
+        d = a + b
+    } else {
+        e = a + b
+    }
+
+    f: int = a + b
+
+    return c + d + e + f
+}
+
+main(): int {
+    return test1(1, 2) + test1(1, 1)
+}

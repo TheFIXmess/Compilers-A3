@@ -1,0 +1,23 @@
+// EXPECT: 19
+// demonstrate that if one of the variables gets modified in a branch of the if then it's not saved
+
+test2(a: int, b: int): int {
+    c: int = a + b
+    d: int = 0
+    e: int = 0
+
+    if a == b {
+        a = 3
+        d = a + b
+    } else {
+        e = a + b
+    }
+
+    f: int = a + b
+
+    return c + d + e + f
+}
+
+main(): int {
+    return test2(1, 2) + test2(1, 1)
+}
