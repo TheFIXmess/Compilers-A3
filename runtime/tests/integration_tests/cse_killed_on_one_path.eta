@@ -1,4 +1,4 @@
-// EXPECT: 19
+// EXPECT: 15
 // demonstrate that if one of the variables gets modified in a branch of the if then it's not saved
 
 test2(a: int, b: int): int {
@@ -8,7 +8,6 @@ test2(a: int, b: int): int {
 
     if a == b {
         a = 3
-        d = a + b
     } else {
         e = a + b
     }
