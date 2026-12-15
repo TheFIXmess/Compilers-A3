@@ -30,6 +30,8 @@ pub enum Stage {
 pub enum Pass {
     /// Constant propagation.
     Cp,
+    /// Common subexpression elimination.
+    Cse,
     /// Copy propagation.
     Copy,
     /// Constant folding.
@@ -45,8 +47,9 @@ pub enum Pass {
 impl Pass {
     /// Every pass this compiler implements, in the order the default pipeline
     /// runs them.
-    pub const ALL: [Pass; 6] = [
+    pub const ALL: [Pass; 7] = [
         Pass::Cp,
+        Pass::Cse,
         Pass::Copy,
         Pass::Cf,
         Pass::Dce,
@@ -57,6 +60,7 @@ impl Pass {
     pub fn name(self) -> &'static str {
         match self {
             Pass::Cp => "cp",
+            Pass::Cse => "cse",
             Pass::Copy => "copy",
             Pass::Cf => "cf",
             Pass::Dce => "dce",
@@ -68,6 +72,7 @@ impl Pass {
     pub fn describe(self) -> &'static str {
         match self {
             Pass::Cp => "constant propagation",
+            Pass::Cse => "common subexpression elimination",
             Pass::Copy => "copy propagation",
             Pass::Cf => "constant folding",
             Pass::Dce => "dead code elimination",
@@ -175,6 +180,8 @@ pub enum FactsKind {
     Reaching,
     /// Live variables: backward, merge with ∪.
     Liveness,
+    /// Available expressions: forward, merge with ∩.
+    Available,
 }
 
 impl FactsKind {
@@ -183,6 +190,7 @@ impl FactsKind {
         match self {
             FactsKind::Reaching => "reaching",
             FactsKind::Liveness => "liveness",
+            FactsKind::Available => "available",
         }
     }
 }
