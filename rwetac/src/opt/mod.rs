@@ -2,8 +2,8 @@
 //!
 //! This module contains the CFG construction, dataflow analysis infrastructure,
 //! concrete analyses (liveness, reaching definitions, available copies,
-//! dominators), and the transformations that use their results (dead code
-//! elimination, constant propagation, copy propagation).
+//! dominators, available expressions), and the transformations that use their results 
+//! (dead code, elimination, constant propagation, copy propagation).
 //!
 //! The optimization pipeline is driven by [`optimizer::optmize`], which
 //! iterates analyses and transformations until a fixed point is reached.
