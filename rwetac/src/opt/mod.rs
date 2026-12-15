@@ -16,5 +16,6 @@ pub mod memory;
 pub mod optimizer;
 pub mod reaching;
 pub mod copies;
+pub mod available;
 pub mod reconstruct_cfg;
 pub mod solver;

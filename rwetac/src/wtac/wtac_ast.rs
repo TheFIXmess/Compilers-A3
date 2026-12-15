@@ -21,7 +21,7 @@ pub enum WType {
 }
 
 /// Unary operators in the IR.
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum UnaryOp {
     Neg,
     Not,
@@ -30,7 +30,7 @@ pub enum UnaryOp {
     Wrap,
 }
 /// Binary operators in the IR.
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum BinaryOp {
     Add,
     Sub,
